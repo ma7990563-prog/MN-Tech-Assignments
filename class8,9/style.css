@@ -1,0 +1,33 @@
+h1{
+    color:purple;
+    text-align: center;
+    font-weight: 600;
+    font-size: 100px;
+}
+q{
+    font-style: italic;
+}
+.p{
+    line-height: 50px;
+    letter-spacing: 2px;
+}
+.profile{
+    width:400px;
+    height:400px;
+    border:1px solid purple;
+    border-radius:10px;
+    padding:40px;
+    margin:30px 100px 0 100px;
+    background-color: aquamarine;
+    box-shadow: 20px aquamarine;
+    
+
+
+}
+img{
+    height:200px;
+    width:200px;
+}
+button:hover{
+    background:purple;
+}
