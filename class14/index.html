@@ -3,9 +3,413 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Nimbus — a modern platform to plan, build, and ship your ideas faster.">
+    <title>Nimbus — Build Faster, Ship Sooner</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #111c34;
+            --surface-2: #16233f;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --brand: #6366f1;
+            --brand-2: #22d3ee;
+            --border: #24324f;
+            --radius: 14px;
+            --max: 1140px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: 100%;
+            max-width: var(--max);
+            margin-inline: auto;
+            padding-inline: 1.25rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn--primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #0b1120; }
+        .btn--ghost { border-color: var(--border); color: var(--text); }
+
+        /* Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.75);
+            border-bottom: 1px solid var(--border);
+        }
+        .site-header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: 68px;
+        }
+        .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.2rem; }
+        .brand .dot {
+            width: 22px; height: 22px; border-radius: 6px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        }
+        .primary-nav ul { display: flex; gap: 1.75rem; list-style: none; }
+        .primary-nav a { color: var(--muted); font-weight: 500; }
+        .primary-nav a:hover { color: var(--text); }
+        .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 6rem 0 5rem;
+            text-align: center;
+            background:
+                radial-gradient(50% 60% at 50% 0%, rgba(99, 102, 241, 0.25), transparent 70%),
+                radial-gradient(40% 50% at 80% 20%, rgba(34, 211, 238, 0.18), transparent 70%);
+        }
+        .hero .eyebrow {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--brand-2);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            max-width: 18ch;
+            margin-inline: auto;
+        }
+        .hero p {
+            color: var(--muted);
+            font-size: 1.15rem;
+            max-width: 55ch;
+            margin: 1.25rem auto 2rem;
+        }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* Section shell */
+        .section { padding: 5rem 0; }
+        .section-head { text-align: center; max-width: 60ch; margin: 0 auto 3rem; }
+        .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.01em; }
+        .section-head p { color: var(--muted); margin-top: 0.75rem; }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .feature {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .feature:hover { border-color: var(--brand); transform: translateY(-4px); }
+        .feature .icon {
+            width: 46px; height: 46px; border-radius: 12px;
+            display: grid; place-items: center;
+            background: var(--surface-2);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        .feature h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .feature p { color: var(--muted); }
+
+        /* About / split */
+        .split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+        .split .media {
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background:
+                linear-gradient(135deg, rgba(99,102,241,0.35), rgba(34,211,238,0.25)),
+                var(--surface-2);
+        }
+        .split h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 1rem; }
+        .split p { color: var(--muted); margin-bottom: 1rem; }
+        .checklist { list-style: none; display: grid; gap: 0.6rem; }
+        .checklist li { display: flex; gap: 0.6rem; color: var(--text); }
+        .checklist li::before { content: "✓"; color: var(--brand-2); font-weight: 700; }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        blockquote.card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+        }
+        blockquote.card p { font-style: italic; margin-bottom: 1.25rem; }
+        .author { display: flex; align-items: center; gap: 0.75rem; }
+        .author .avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        }
+        .author cite { font-style: normal; font-weight: 600; }
+        .author span { display: block; color: var(--muted); font-size: 0.85rem; }
+
+        /* CTA */
+        .cta-band {
+            background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(34,211,238,0.15));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+        }
+        .cta-band h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 0.75rem; }
+        .cta-band p { color: var(--muted); margin-bottom: 2rem; }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            color: var(--muted);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .site-footer h4 { color: var(--text); margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .site-footer ul { list-style: none; display: grid; gap: 0.5rem; }
+        .site-footer a:hover { color: var(--text); }
+        .footer-bottom {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 720px) {
+            .primary-nav { display: none; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
 </head>
 <body>
-    <script src="script.js"></script>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="#top" aria-label="Nimbus home">
+                <span class="dot" aria-hidden="true"></span>
+                Nimbus
+            </a>
+            <nav class="primary-nav" aria-label="Primary">
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn btn--ghost" href="#contact">Sign in</a>
+                <a class="btn btn--primary" href="#contact">Get started</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <span class="eyebrow">✦ New — Nimbus 2.0 is here</span>
+                <h1 id="hero-title">Build faster, ship sooner with Nimbus</h1>
+                <p>The all-in-one platform that helps modern teams plan, build, and launch products without the busywork.</p>
+                <div class="hero-cta">
+                    <a class="btn btn--primary" href="#contact">Start free trial</a>
+                    <a class="btn btn--ghost" href="#features">See how it works</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section" aria-labelledby="features-title">
+            <div class="container">
+                <div class="section-head">
+                    <h2 id="features-title">Everything you need to move fast</h2>
+                    <p>Powerful, thoughtfully designed tools that scale from your first idea to your millionth user.</p>
+                </div>
+                <div class="features-grid">
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true">⚡</div>
+                        <h3>Lightning fast</h3>
+                        <p>A blazing-fast core so your team never waits on tooling again.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true">🔒</div>
+                        <h3>Secure by default</h3>
+                        <p>Enterprise-grade security and encryption built into every layer.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true">🧩</div>
+                        <h3>Integrations</h3>
+                        <p>Connect the tools you already love with one-click integrations.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="icon" aria-hidden="true">📈</div>
+                        <h3>Insightful analytics</h3>
+                        <p>Understand what matters with clear, real-time dashboards.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+                <div class="split">
+                    <div class="media" role="img" aria-label="Illustration of the Nimbus dashboard"></div>
+                    <div>
+                        <h2 id="about-title">Designed for teams that care about craft</h2>
+                        <p>Nimbus brings your roadmap, tasks, and releases into one calm, focused workspace so your team can do their best work.</p>
+                        <ul class="checklist">
+                            <li>Unlimited projects and collaborators</li>
+                            <li>Real-time collaboration and comments</li>
+                            <li>Automations that remove repetitive work</li>
+                            <li>Works on every device, everywhere</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section" aria-labelledby="testimonials-title">
+            <div class="container">
+                <div class="section-head">
+                    <h2 id="testimonials-title">Loved by fast-moving teams</h2>
+                    <p>Thousands of teams rely on Nimbus to ship their best work.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <blockquote class="card">
+                        <p>"Nimbus cut our release cycle in half. We can't imagine going back."</p>
+                        <footer class="author">
+                            <span class="avatar" aria-hidden="true"></span>
+                            <div>
+                                <cite>Amara Khan</cite>
+                                <span>Head of Product, Loopware</span>
+                            </div>
+                        </footer>
+                    </blockquote>
+                    <blockquote class="card">
+                        <p>"The cleanest, most intuitive tool our team has ever adopted."</p>
+                        <footer class="author">
+                            <span class="avatar" aria-hidden="true"></span>
+                            <div>
+                                <cite>Diego Martins</cite>
+                                <span>CTO, Nova Labs</span>
+                            </div>
+                        </footer>
+                    </blockquote>
+                    <blockquote class="card">
+                        <p>"Onboarding took minutes and our velocity has never been higher."</p>
+                        <footer class="author">
+                            <span class="avatar" aria-hidden="true"></span>
+                            <div>
+                                <cite>Sara Lindqvist</cite>
+                                <span>Engineering Lead, Brightly</span>
+                            </div>
+                        </footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta-band">
+                    <h2 id="cta-title">Ready to build something great?</h2>
+                    <p>Start your free 14-day trial today. No credit card required.</p>
+                    <form class="hero-cta" action="#" method="post" aria-label="Sign up">
+                        <label for="email" class="sr-only" hidden>Email address</label>
+                        <input id="email" name="email" type="email" placeholder="you@company.com" required
+                            style="padding:0.75rem 1.25rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:min(280px,80vw);">
+                        <button class="btn btn--primary" type="submit">Get started free</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="brand" href="#top">
+                        <span class="dot" aria-hidden="true"></span>
+                        Nimbus
+                    </a>
+                    <p style="margin-top:0.75rem;max-width:32ch;">Build faster, ship sooner. The modern workspace for product teams.</p>
+                </div>
+                <nav aria-label="Product">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Company">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <small>&copy; 2026 Nimbus, Inc. All rights reserved.</small>
+                <small>Made with care for modern teams.</small>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
