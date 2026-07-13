@@ -1,33 +1,52 @@
+/* ========== Base ========== */
+*{
+    box-sizing: border-box;
+}
+
 body{
     margin:0;
     padding:0;
     background:beige;
     overflow-x: hidden;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color:#111;
+    line-height: 1.5;
 }
+
 .flex{
     display:flex;
     justify-content: center;
-    
-
+    align-items: center;
 }
 
-/* nav{
-    background-color: beige;
-    width:100%;
-    height:40px;
-    margin:0;
-} */
+
+/* ========= Header / Hero ========= */
 .header{
+    position: relative;
     height:600px;
     background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD_SMpVvovi6n9GJkHj_4W3DU630020_i50YWdG6CaDQ&s=10);
     background-size: cover;
-    opacity:0.76;
-    
+    background-position: center;
     margin:0;
-    
-
     width:100%;
+}
 
+/* premium gradient overlay for better readability */
+.header::before{
+    content: "";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25)),
+        radial-gradient(circle at 20% 20%, rgba(218,165,32,0.35), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(128,0,128,0.25), transparent 40%);
+    pointer-events:none;
+}
+
+/* keep content above overlay */
+.header > *{
+    position: relative;
+    z-index: 1;
 }
 
 .reserve{
@@ -38,44 +57,75 @@ body{
     border-radius: 10px;
     
 }
+
+/* ========= Nav ========= */
 nav{
     margin:0;
-    padding-top:2px;
-    height:5px;
+    padding-top:0;
     position:fixed;
     z-index:1000;
     top:0;
-    background-color:goldenrod;
-    height:60px;
     width:100%;
+    height:60px;
+    background: rgba(218, 165, 32, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
 }
+
 .header h1 {
     text-align: center;
-    font-size: 80px;
-    padding-top:80px;
-    
-
-
+    font-size: clamp(2.2rem, 5vw, 4.8rem);
+    padding-top:120px;
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: -0.03em;
 }
+
 .header h3{
     text-align: center;
-    font-size: 40px;
+    font-size: clamp(1.2rem, 2.6vw, 2.3rem);
+    color: rgba(255,255,255,0.95);
+    font-weight: 500;
+    margin-top: 14px;
 }
+
 .buttons{
     display:flex;
     justify-content: center;
     gap:40px;
+    margin-top: 26px;
 }
 .buttons button{
     width:200px;
     height:40px;
-    background:rgba(128, 0, 128, 0.493);
+    background: rgba(128, 0, 128, 0.55);
     border-radius:10px;
-    border:gold;
+    border:1px solid rgba(255, 215, 0, 0.6);
     color:white;
+    cursor:pointer;
+    transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
+.buttons button:hover{
+    transform: translateY(-2px);
+    background: rgba(128, 0, 128, 0.72);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
 
+.buttons button:focus-visible{
+    outline: 3px solid rgba(255, 215, 0, 0.7);
+    outline-offset: 3px;
+}
+
+/* remove underline for hero CTA links */
+.hero-cta{
+    text-decoration: none;
+}
+
+.hero-cta:hover{
+    text-decoration: none;
+}
 
 .gap{
     gap:120px;
@@ -380,7 +430,54 @@ input[type="submit"]{
     margin-left:350px;
     margin-top:40px;
     border-radius:10px;
+    width:650px;
+    max-width:100%;
+}
 
+/* ========== Responsive ========== */
+@media (max-width: 900px){
+    nav ul{
+        gap: 14px;
+        padding: 0 12px;
+    }
+
+    .header{ height: 520px; }
+    .header h1{ padding-top: 110px; }
+
+    .about-content{ width: 100%; }
+    .about-image img{ width: 100%; max-width: 500px; }
+
+    .popular-heading{ padding-left: 0; text-align:center; }
+
+    .gallery{ margin-top: 120px; }
+    .gallery-images{ padding-left: 0; }
+
+    .offer button{ margin-left: 0; display:block; margin: 18px auto 0; }
+
+    .map iframe{ margin-left: 0; display:block; margin: 24px auto 0; }
+
+    .footer-info{ flex-direction: column; height: auto; gap: 10px; padding-top: 20px; }
+}
+
+@media (max-width: 520px){
+    .header{ height: 460px; }
+    .header h1{ padding-top: 95px; }
+
+    .buttons{ flex-direction: column; gap: 14px; align-items:center; }
+    .buttons button{ width: 180px; }
+
+    .about{ margin-top: 40px; margin-bottom: 60px; }
+
+    .flex.about-section{ flex-direction: column; }
+    .menu .flex{ flex-direction: column; }
+
+    .view-menu{ margin-left: 0; margin-top: 12px; }
+
+    .contact .flex{ flex-direction: column; gap: 30px; }
+    .form{ margin: 0 auto; }
+    .info{ margin: 0 auto; width: 100%; }
+
+    .footer-info input[type="email"]{ width: 100%; }
 }
 
 

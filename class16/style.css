@@ -1,0 +1,121 @@
+body{
+    text-align:center;
+    background:white;
+}
+.main-div{
+    display:grid;
+    height:100px;
+    width:400px;
+    margin-left:400px;
+    grid-gap:10px;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-bottom:90px;
+}
+.box1,.box2,.box3{
+
+
+    
+
+}
+.box1{
+    background:purple;
+}
+.box2{
+    background:green;
+}
+.box3{
+    background:blue;
+}
+hr{
+    border:none;
+    height:4px;
+    background-color:black;
+    margin-top:30px;
+}
+
+/* grid-template-row */
+.main-div2{
+    margin-bottom:90px;
+    display:grid;
+    height:200px;
+    width:200px;
+    margin-left:400px;
+    grid-gap:10px;
+    grid-template-rows: 1fr 3fr 2fr;
+
+}
+.main-div3{
+    margin-bottom:90px;
+    display:grid;
+    height:200px;
+    width:400px;
+    margin-left:400px;
+    grid-gap:10px;
+    grid-template-columns: repeat(2,1fr);
+    /* is ka matlab y h k 2 jo likha h wo boxes k number ko represent karrha h  */
+    /* or fr means k kitna part lay ga 
+    eg (1fr har box aik aik hissa lay lay ga */
+
+
+}
+
+
+
+/* img div */
+.img-div{
+    width:500px;
+    height:300px;
+    margin-left:400px;
+    background-image:url(aboutimg.jpg);
+    color:white;
+    content:"";
+    inset:0;
+    /* background: linear-gradient(to bottom, color1, color2) */
+    background:linear-gradient(to top, blue,green);
+
+}
+
+.img-div2{
+    width:500px;
+    height:300px;
+    margin-left:400px;
+    background-image:url(aboutimg.jpg);
+    color:white;
+    content:"";
+    inset:0;
+    background:linear-gradient(to left, rgba(255, 0, 0, 0.661),rgba(255, 255, 0, 0.37));
+
+}
+
+
+/* grid layout */
+.grid-layout{
+    width:auto;
+    height:300px;
+    gap:20px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    padding-left:20px;
+    margin-bottom:80px;
+}
+.dabba1{
+    border:1px solid gray;
+    border-radius:4px;
+}
+.dabba2{
+    
+    border-radius:6px;
+    display:grid;
+    grid-template-rows:1fr 1fr 1fr;
+    grid-gap:10px;
+}
+.d1,.d2,.d3{
+    border:1px solid gray;
+}
+
+
+
+
+
+
+

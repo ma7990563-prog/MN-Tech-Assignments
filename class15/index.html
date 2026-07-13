@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>NovaSaaS — Premium Analytics for Modern Teams</title>
+  <meta name="description" content="NovaSaaS is a modern premium SaaS platform for analytics, workflows, and customer insights. Get started in minutes." />
+
+  <!-- Open Graph (for social sharing) -->
+  <meta property="og:title" content="NovaSaaS — Premium Analytics for Modern Teams" />
+  <meta property="og:description" content="NovaSaaS helps teams track metrics, automate workflows, and improve customer experience." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="https://example.com/og-image.jpg" />
+
+  <!-- Fav icon (optional) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230EA5E9' d='M32 2 54 12v40L32 62 10 52V12z'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- 1) Sticky Navigation Bar -->
+  <header class="site-header" data-header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="NovaSaaS Home">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-name">NovaSaaS</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+        <span class="nav-toggle-lines" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" aria-label="Primary navigation" data-nav>
+        <ul class="nav-list" data-nav-list>
+          <li><a class="nav-link" href="#trusted" data-nav-link>Trusted</a></li>
+          <li><a class="nav-link" href="#features" data-nav-link>Features</a></li>
+          <li><a class="nav-link" href="#how" data-nav-link>How it works</a></li>
+          <li><a class="nav-link" href="#pricing" data-nav-link>Pricing</a></li>
+          <li><a class="nav-link" href="#faq" data-nav-link>FAQ</a></li>
+          <li><a class="nav-link" href="#contact" data-nav-link>Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a class="btn btn-primary" href="#pricing">Start free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero anchor target -->
+    <div id="top" aria-hidden="true"></div>
+
+    <!-- 2) Hero Section with CTA buttons -->
+    <section class="hero" aria-label="Hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="badge">New</span>
+            Premium SaaS analytics built for speed
+          </p>
+          <h1 class="hero-title">Turn data into decisions — without the complexity.</h1>
+          <p class="hero-subtitle">
+            NovaSaaS connects your metrics, workflows, and customer insights into one clean dashboard.
+            Track growth, automate tasks, and move faster.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">Get started</a>
+            <a class="btn btn-ghost" href="#features">View features</a>
+          </div>
+
+          <div class="hero-metrics" role="list" aria-label="Key metrics">
+            <div class="metric" role="listitem">
+              <div class="metric-value">99.9%</div>
+              <div class="metric-label">Uptime</div>
+            </div>
+            <div class="metric" role="listitem">
+              <div class="metric-value">2 min</div>
+              <div class="metric-label">Setup time</div>
+            </div>
+            <div class="metric" role="listitem">
+              <div class="metric-value">+34%</div>
+              <div class="metric-label">Team productivity</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Dashboard preview">
+          <div class="preview-card" data-reveal>
+            <div class="preview-header">
+              <div class="dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-title">Realtime Dashboard</div>
+              <div class="preview-pill">Live</div>
+            </div>
+
+            <div class="preview-body">
+              <div class="chart-row">
+                <div class="chart box-a">
+                  <div class="box-label">Revenue</div>
+                  <div class="box-number">$128,420</div>
+                  <div class="spark" aria-hidden="true"></div>
+                </div>
+                <div class="chart box-b">
+                  <div class="box-label">Active Users</div>
+                  <div class="box-number">24,981</div>
+                  <div class="progress" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="table-mini" aria-label="Activity table">
+                <div class="table-mini-head">
+                  <span>Recent activity</span>
+                  <span class="muted">Today</span>
+                </div>
+                <ul class="activity-list">
+                  <li>
+                    <span class="status status-ok" aria-hidden="true"></span>
+                    <div>
+                      <div class="activity-title">Report scheduled</div>
+                      <div class="activity-sub">Finance team</div>
+                    </div>
+                    <div class="activity-time">09:14</div>
+                  </li>
+                  <li>
+                    <span class="status status-warn" aria-hidden="true"></span>
+                    <div>
+                      <div class="activity-title">New customer</div>
+                      <div class="activity-sub">Onboarding</div>
+                    </div>
+                    <div class="activity-time">11:02</div>
+                  </li>
+                  <li>
+                    <span class="status status-ok" aria-hidden="true"></span>
+                    <div>
+                      <div class="activity-title">Workflow completed</div>
+                      <div class="activity-sub">Ops automation</div>
+                    </div>
+                    <div class="activity-time">14:38</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-note">
+            No credit card required. Cancel anytime.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Trusted by companies -->
+    <section class="section" id="trusted" aria-label="Trusted by companies">
+      <div class="container">
+        <h2 class="section-title">Trusted by teams that move fast</h2>
+        <p class="section-subtitle">Logos are placeholders — replace with your customers when ready.</p>
+
+        <div class="logo-grid" role="list" aria-label="Company logos">
+          <div class="logo" role="listitem">Atlas</div>
+          <div class="logo" role="listitem">Orion</div>
+          <div class="logo" role="listitem">Vertex</div>
+          <div class="logo" role="listitem">Pulse</div>
+          <div class="logo" role="listitem">Kestrel</div>
+          <div class="logo" role="listitem">Lumen</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Features section with icons -->
+    <section class="section" id="features" aria-label="Features">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Everything you need to run premium analytics</h2>
+          <p class="section-subtitle">Reusable components, clean UI, and fast performance — built from scratch using only HTML, CSS, and JavaScript.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 18V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 6h16l-2 12H6L4 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 10h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Smart Dashboards</h3>
+            <p class="feature-text">View your most important metrics in one place with fast filters.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 7h10v10H7V7Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M7 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 12h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 7V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 21v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Workflow Automation</h3>
+            <p class="feature-text">Set triggers for reports and alerts. Reduce busywork automatically.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21s-7-4.35-7-11a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 6.65-7 11-7 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Premium Insights</h3>
+            <p class="feature-text">Spot trends early with clear charts and easy-to-read summaries.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 1 3 5v6c0 5 4 10 9 12 5-2 9-7 9-12V5l-9-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Secure by Design</h3>
+            <p class="feature-text">Built with security best practices in mind. Keep data protected.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 15V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 15l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Export & Share</h3>
+            <p class="feature-text">Share reports quickly or export results for presentations.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 12l2-2 4 4 6-10 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Performance First</h3>
+            <p class="feature-text">Smooth animations, fast loading, and clean structure for responsiveness.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) How it works -->
+    <section class="section" id="how" aria-label="How it works">
+      <div class="container">
+        <h2 class="section-title">How NovaSaaS works</h2>
+        <p class="section-subtitle">Three simple steps to go from signup to real insights.</p>
+
+        <div class="steps">
+          <div class="step" data-reveal>
+            <div class="step-number">01</div>
+            <h3 class="step-title">Connect your data</h3>
+            <p class="step-text">Import metrics and connect tools. Start seeing your baseline immediately.</p>
+          </div>
+          <div class="step" data-reveal>
+            <div class="step-number">02</div>
+            <h3 class="step-title">Automate reports</h3>
+            <p class="step-text">Schedule dashboards, trigger alerts, and reduce manual reporting.</p>
+          </div>
+          <div class="step" data-reveal>
+            <div class="step-number">03</div>
+            <h3 class="step-title">Make decisions faster</h3>
+            <p class="step-text">Use insights to improve operations, onboarding, and customer outcomes.</p>
+          </div>
+        </div>
+
+        <!-- 6) Dashboard preview section -->
+        <div class="dashboard-preview" data-reveal>
+          <div class="dashboard-preview-top">
+            <h3 class="dashboard-title">Your dashboard — in one view</h3>
+            <p class="dashboard-sub">A premium layout that looks great on any device.</p>
+          </div>
+
+          <div class="dashboard-mock" aria-label="Dashboard mock preview">
+            <div class="mock-sidebar" aria-hidden="true"></div>
+            <div class="mock-content">
+              <div class="mock-kpis">
+                <div class="kpi">
+                  <div class="kpi-label">Conversion</div>
+                  <div class="kpi-value">4.8%</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-label">Churn</div>
+                  <div class="kpi-value">1.2%</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-label">NPS</div>
+                  <div class="kpi-value">+38</div>
+                </div>
+              </div>
+
+              <div class="mock-charts" aria-hidden="true">
+                <div class="chart-card"></div>
+                <div class="chart-card"></div>
+              </div>
+
+              <div class="mock-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) Pricing plans -->
+    <section class="section" id="pricing" aria-label="Pricing plans">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Simple pricing that scales with you</h2>
+          <p class="section-subtitle">Pick a plan that fits your team today. Upgrade anytime.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card" data-reveal>
+            <div class="price-head">
+              <h3 class="price-title">Basic</h3>
+              <p class="price-desc">For personal projects & small teams</p>
+            </div>
+            <div class="price-body">
+              <div class="price-amount">
+                <span class="price-currency">$</span>
+                <span class="price-number">19</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <ul class="check-list">
+                <li>1 workspace</li>
+                <li>Up to 3 dashboards</li>
+                <li>Email support</li>
+                <li>Basic automation</li>
+              </ul>
+            </div>
+            <div class="price-foot">
+              <a class="btn btn-ghost" href="#contact">Choose Basic</a>
+            </div>
+          </article>
+
+          <article class="price-card price-card-featured" data-reveal>
+            <div class="featured-tag">Most popular</div>
+            <div class="price-head">
+              <h3 class="price-title">Pro</h3>
+              <p class="price-desc">For growing teams who need more</p>
+            </div>
+            <div class="price-body">
+              <div class="price-amount">
+                <span class="price-currency">$</span>
+                <span class="price-number">49</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <ul class="check-list">
+                <li>Unlimited dashboards</li>
+                <li>Advanced automation</li>
+                <li>Team roles & permissions</li>
+                <li>Priority support</li>
+              </ul>
+            </div>
+            <div class="price-foot">
+              <a class="btn btn-primary" href="#contact">Choose Pro</a>
+            </div>
+          </article>
+
+          <article class="price-card" data-reveal>
+            <div class="price-head">
+              <h3 class="price-title">Enterprise</h3>
+              <p class="price-desc">For organizations with custom needs</p>
+            </div>
+            <div class="price-body">
+              <div class="price-amount">
+                <span class="price-currency">$</span>
+                <span class="price-number">99</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <ul class="check-list">
+                <li>SSO & advanced security</li>
+                <li>Custom dashboards</li>
+                <li>Dedicated onboarding</li>
+                <li>24/7 support</li>
+              </ul>
+            </div>
+            <div class="price-foot">
+              <a class="btn btn-ghost" href="#contact">Contact sales</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="pricing-note">All plans include smooth UI, responsive design, and fast loading.</p>
+      </div>
+    </section>
+
+    <!-- 8) Customer testimonials -->
+    <section class="section" aria-label="Customer testimonials">
+      <div class="container">
+        <h2 class="section-title">Customer testimonials</h2>
+        <p class="section-subtitle">Real words (placeholders) from teams using NovaSaaS.</p>
+
+        <div class="testimonials-grid" role="list" aria-label="Testimonials">
+          <article class="testimonial" role="listitem" data-reveal>
+            <div class="testimonial-top">
+              <div class="avatar" aria-hidden="true">A</div>
+              <div>
+                <div class="testimonial-name">Amina Khan</div>
+                <div class="testimonial-role">Product Lead, Orion</div>
+              </div>
+            </div>
+            <p class="testimonial-text">“NovaSaaS made our reporting effortless. The dashboard feels fast and premium.”</p>
+          </article>
+
+          <article class="testimonial" role="listitem" data-reveal>
+            <div class="testimonial-top">
+              <div class="avatar" aria-hidden="true">J</div>
+              <div>
+                <div class="testimonial-name">Daniel Ruiz</div>
+                <div class="testimonial-role">Ops Manager, Vertex</div>
+              </div>
+            </div>
+            <p class="testimonial-text">“Automation saved us hours every week. Our team now shares insights daily.”</p>
+          </article>
+
+          <article class="testimonial" role="listitem" data-reveal>
+            <div class="testimonial-top">
+              <div class="avatar" aria-hidden="true">S</div>
+              <div>
+                <div class="testimonial-name">Sara Ahmed</div>
+                <div class="testimonial-role">Founder, Pulse</div>
+              </div>
+            </div>
+            <p class="testimonial-text">“The UI is clean, the performance is great, and it works perfectly on mobile.”</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9) FAQ with JavaScript accordion -->
+    <section class="section" id="faq" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">FAQ</h2>
+          <p class="section-subtitle">Click to expand. This accordion is controlled by JavaScript.</p>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <div class="accordion-item" data-accordion-item>
+            <button class="accordion-trigger" type="button" aria-expanded="false" data-accordion-trigger>
+              <span>Is NovaSaaS beginner-friendly?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" role="region" aria-hidden="true">
+              <p class="accordion-content">
+                Yes. The code is organized and commented so you can easily update sections, colors, and behavior.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button class="accordion-trigger" type="button" aria-expanded="false" data-accordion-trigger>
+              <span>Does it support mobile and tablet?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" role="region" aria-hidden="true">
+              <p class="accordion-content">
+                Absolutely. The layout uses modern CSS (grid/flex) and responsive breakpoints to look great everywhere.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button class="accordion-trigger" type="button" aria-expanded="false" data-accordion-trigger>
+              <span>How does smooth scrolling work?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" role="region" aria-hidden="true">
+              <p class="accordion-content">
+                JavaScript intercepts navigation links and scrolls smoothly to each section.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-accordion-item>
+            <button class="accordion-trigger" type="button" aria-expanded="false" data-accordion-trigger>
+              <span>Is the contact form validated?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" role="region" aria-hidden="true">
+              <p class="accordion-content">
+                Yes. Frontend validation checks required fields and email format, then shows clear error messages.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10) Contact form with frontend validation -->
+    <section class="section" id="contact" aria-label="Contact">
+      <div class="container contact-grid">
+        <div class="contact-copy" data-reveal>
+          <h2 class="section-title">Contact sales</h2>
+          <p class="section-subtitle">Send a message and we’ll get back to you. (Frontend validation included.)</p>
+
+          <ul class="contact-list" aria-label="Contact details">
+            <li><span class="contact-dot" aria-hidden="true"></span>Fast response for Pro & Enterprise</li>
+            <li><span class="contact-dot" aria-hidden="true"></span>Support: Mon–Fri</li>
+            <li><span class="contact-dot" aria-hidden="true"></span>Average reply time: under 24 hours</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" data-reveal id="contactForm" novalidate>
+          <div class="form-row">
+            <label for="fullName" class="label">Full name</label>
+            <input id="fullName" name="fullName" type="text" class="input" placeholder="e.g., Ali Khan" autocomplete="name" required />
+            <p class="field-error" data-error-for="fullName" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <label for="email" class="label">Email</label>
+            <input id="email" name="email" type="email" class="input" placeholder="you@example.com" autocomplete="email" required />
+            <p class="field-error" data-error-for="email" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <label for="company" class="label">Company</label>
+            <input id="company" name="company" type="text" class="input" placeholder="e.g., Vertex" autocomplete="organization" required />
+            <p class="field-error" data-error-for="company" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <label for="message" class="label">Message</label>
+            <textarea id="message" name="message" class="textarea" rows="5" placeholder="Tell us what you want to build..." required></textarea>
+            <p class="field-error" data-error-for="message" aria-live="polite"></p>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 11) Newsletter subscription section -->
+    <section class="section newsletter" aria-label="Newsletter">
+      <div class="container newsletter-grid">
+        <div class="newsletter-copy" data-reveal>
+          <h2 class="section-title">Get product updates</h2>
+          <p class="section-subtitle">A short newsletter. No spam. Unsubscribe anytime.</p>
+        </div>
+
+        <form class="newsletter-form" data-reveal id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="label sr-only">Email address</label>
+          <input
+            id="newsletterEmail"
+            name="newsletterEmail"
+            type="email"
+            class="input"
+            placeholder="you@example.com"
+            required
+          />
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+          <p class="form-note" data-newsletter-note aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12) Professional footer -->
+  <footer class="site-footer" aria-label="Footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">◆</span>
+          <span class="brand-name">NovaSaaS</span>
+        </div>
+        <p class="footer-text">Premium analytics for modern teams. Built with performance and clarity.</p>
+      </div>
+
+      <div class="footer-links" aria-label="Footer links">
+        <div class="footer-col">
+          <h3 class="footer-title">Product</h3>
+          <a href="#features" class="footer-link">Features</a>
+          <a href="#how" class="footer-link">How it works</a>
+          <a href="#pricing" class="footer-link">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-title">Company</h3>
+          <a href="#trusted" class="footer-link">Customers</a>
+          <a href="#faq" class="footer-link">FAQ</a>
+          <a href="#contact" class="footer-link">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="muted">© <span id="year"></span> NovaSaaS. All rights reserved.</p>
+      <a class="footer-link" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top button -->
+  <button class="scroll-top" type="button" aria-label="Scroll to top" data-scroll-top>
+    ↑
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
