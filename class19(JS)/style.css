@@ -1,0 +1,67 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+.main-div{
+    background:white;
+    
+    height:350px;
+    width:500px;
+    margin:90px 0 0 400px;
+    display:grid;
+    grid-template-columns: 1fr 2fr;
+    border-radius:20px;
+    grid-gap:2px;
+    
+}
+.result-div{
+    background: rgb(0, 166, 255);
+    
+    border-radius:5px;
+}
+.input-div{
+    background:linear-gradient(to top, rgb(0, 166, 255),rgba(0, 0, 0, 0.556));
+    
+    border-radius:5px;
+}
+.result-div h2{
+    font-style:italic;
+    padding-top:50px;
+    padding-left:40px;
+}
+.input-div h1{
+    padding-top:40px;
+    padding-left:50px;
+    font-style:oblique;
+    
+
+}
+input[type="number"]{
+    margin-top:20px;
+    margin-left:50px;
+    width:250px;
+    height:30px;
+    border-radius:5px;
+    border:1px solid rgb(0, 166, 255);
+    box-shadow: 2px 2px 2px 2px rgb(0, 166, 255);
+    text-align:center;
+    
+}
+.input-div p {
+    margin-top:30px;
+    margin-left:50px;
+    margin-bottom:0;
+    font-size:20px;
+    
+}
+button{
+    width:150px;
+    height:30px;
+    border:none;
+    border-radius:5px;
+    background:linear-gradient(to left, rgb(0, 166, 255),rgba(0, 0, 0, 0.556));
+    margin-top:50px;
+    margin-left:100px;
+    font-size:14px;
+}
