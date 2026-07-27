@@ -1,67 +1,277 @@
-*{
-    margin:0;
-    padding:0;
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
-.main-div{
-    background:white;
-    
-    height:350px;
-    width:500px;
-    margin:90px 0 0 400px;
-    display:grid;
-    grid-template-columns: 1fr 2fr;
-    border-radius:20px;
-    grid-gap:2px;
-    
-}
-.result-div{
-    background: rgb(0, 166, 255);
-    
-    border-radius:5px;
-}
-.input-div{
-    background:linear-gradient(to top, rgb(0, 166, 255),rgba(0, 0, 0, 0.556));
-    
-    border-radius:5px;
-}
-.result-div h2{
-    font-style:italic;
-    padding-top:50px;
-    padding-left:40px;
-}
-.input-div h1{
-    padding-top:40px;
-    padding-left:50px;
-    font-style:oblique;
-    
 
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #F8FAFC;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
 }
-input[type="number"]{
-    margin-top:20px;
-    margin-left:50px;
-    width:250px;
-    height:30px;
-    border-radius:5px;
-    border:1px solid rgb(0, 166, 255);
-    box-shadow: 2px 2px 2px 2px rgb(0, 166, 255);
-    text-align:center;
-    
+
+/* ===== HEADING ===== */
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
 }
+
+.heading i {
+    font-size: 36px;
+    color: #2563EB;
+}
+
+.heading h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #0F172A;
+    line-height: 1.3;
+}
+
+/* ===== MAIN CARD CONTAINER ===== */
+.main-div {
+    background: #FFFFFF;
+    width: 620px;
+    max-width: 100%;
+    height: auto;
+    min-height: 380px;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.main-div:hover {
+    box-shadow: 0 8px 40px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* ===== RESULT CARD (LEFT PANEL) ===== */
+.result-div {
+    background: #2563EB;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.5s ease;
+}
+
+.result-div h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    padding: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.grade-show {
+    margin: 0;
+    width: 100%;
+    min-height: 64px;
+    padding: 16px 12px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.grade-show p {
+    all: unset;
+}
+
+/* ===== INPUT PANEL (RIGHT PANEL) ===== */
+.input-div {
+    background: #FFFFFF;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.input-div h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0F172A;
+    padding: 0;
+    margin-bottom: 24px;
+    font-style: normal;
+    letter-spacing: -0.3px;
+}
+
 .input-div p {
-    margin-top:30px;
-    margin-left:50px;
-    margin-bottom:0;
-    font-size:20px;
-    
+    font-size: 14px;
+    font-weight: 600;
+    color: #1E293B;
+    margin: 0 0 8px 0;
+    padding: 0;
 }
-button{
-    width:150px;
-    height:30px;
-    border:none;
-    border-radius:5px;
-    background:linear-gradient(to left, rgb(0, 166, 255),rgba(0, 0, 0, 0.556));
-    margin-top:50px;
-    margin-left:100px;
-    font-size:14px;
+
+/* ===== INPUT FIELD ===== */
+input[type="number"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1E293B;
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 10px;
+    outline: none;
+    text-align: left;
+    transition: all 0.25s ease;
+    margin: 0 0 20px 0;
+    box-shadow: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+ input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+} 
+
+input[type="number"]::placeholder {
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+input[type="number"] {
+    border-color: #2563EB;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+input[type="number"]:hover {
+    border-color: #94A3B8;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    height: 48px;
+    padding: 0 24px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    color: #FFFFFF;
+    background: #2563EB;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:hover {
+    background: #1D4ED8;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+    transform: translateY(-1px);
+}
+
+button:active {
+    background: #1E40AF;
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 680px) {
+    .main-div {
+        grid-template-columns: 1fr;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .result-div {
+        padding: 28px 24px;
+        min-height: 180px;
+    }
+
+    .result-div h2 {
+        margin-bottom: 16px;
+    }
+
+    .input-div {
+        padding: 28px 24px;
+    }
+
+    .input-div h1 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .heading h1 {
+        font-size: 24px;
+    }
+
+    body {
+        padding: 24px 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .heading h1 {
+        font-size: 20px;
+    }
+
+    .input-div h1 {
+        font-size: 18px;
+    }
+
+    .grade-show {
+        font-size: 18px;
+        min-height: 56px;
+        padding: 12px;
+    }
+}
+
+.remarks{
+    margin-top:30px;
+    
+    width: 100%;
+    min-height: 64px;
+    padding: 16px 12px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    
 }
